@@ -1,0 +1,66 @@
+<header class="header sticky-top bg-white shadow-sm">
+      <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container-fluid px-4">
+          <a class="navbar-brand" href="/home">
+           <h5 class="text-success fw-bold">Product App</h5>
+          </a>
+          
+          <div class="search-container flex-grow-1 mx-4 d-none d-md-block">
+            <div class="input-group">
+              <input 
+                type="text" 
+                class="form-control border-0 bg-light" 
+                placeholder="Search products..." 
+                [(ngModel)]="searchQuery"
+                (keyup.enter)="onSearch()">
+              <button class="btn btn-light" type="button" (click)="onSearch()">
+                <i class="bi bi-search"></i>
+              </button>
+            </div>
+          </div>
+          
+          <div class="d-flex align-items-center gap-3">
+            <a href="/cart">
+            <button class="btn btn-link text-dark position-relative p-2" href="/cart">
+              <i class="bi bi-cart3 fs-5"></i>
+              <!-- <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-success">
+                3
+              </span> -->
+            </button></a>
+            <button class="btn btn-link text-dark p-2">
+              <i class="bi bi-person fs-5"></i>
+            </button>
+        
+          </div>
+        </div>
+      </nav>
+    </header>
+<div class="container py-5">
+  <h2 class="fw-bold text-success mb-4 text-capitalize">
+    {{ categoryName }} Products
+  </h2>
+
+  <div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border text-success"></div>
+    <p class="text-muted mt-3">Loading {{ categoryName }} products...</p>
+  </div>
+
+  <div class="row g-4" *ngIf="!loading">
+    <div *ngFor="let product of products" class="col-6 col-md-4 col-lg-3">
+      <div class="card border-0 shadow-sm h-100">
+        <img [src]="product.thumbnail" class="card-img-top rounded" alt="{{ product.title }}">
+        <div class="card-body text-center">
+          <h6 class="fw-semibold text-truncate">{{ product.title }}</h6>
+          <p class="text-success fw-bold">{{ product.price | currency }}</p>
+           <div class="mt-auto">
+                  <button 
+                    class="btn btn-success w-100"  (click)="addToCart(product)" >
+                    <i class="bi bi-cart-plus me-2"></i> Add to Cart  </button>
+                </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+

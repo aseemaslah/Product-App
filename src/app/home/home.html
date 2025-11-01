@@ -1,0 +1,128 @@
+<header class="header sticky-top bg-white shadow-sm">
+      <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container-fluid px-4">
+          <a class="navbar-brand" href="/home">
+           <h5 class="text-success fw-bold">Product App</h5>
+          </a>
+          
+          <div class="search-container flex-grow-1 mx-4 d-none d-md-block">
+            <div class="input-group">
+              <input 
+                type="text" 
+                class="form-control border-0 bg-light" 
+                placeholder="Search products..." 
+                [(ngModel)]="searchQuery"
+                (keyup.enter)="onSearch()">
+              <button class="btn btn-light" type="button" (click)="onSearch()">
+                <i class="bi bi-search"></i>
+              </button>
+            </div>
+          </div>
+          
+          <div class="d-flex align-items-center gap-3">
+            <a href="/cart">
+            <button class="btn btn-link text-dark position-relative p-2" href="/cart">
+              <i class="bi bi-cart3 fs-5"></i>
+              <!-- <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-success">
+                3
+              </span> -->
+            </button></a>
+            <button class="btn btn-link text-dark p-2">
+              <i class="bi bi-person fs-5"></i>
+            </button>
+        
+          </div>
+        </div>
+      </nav>
+    </header>
+
+     <section class="banner-section">
+      <div class="carousel-container position-relative">
+        <div class="carousel-inner">
+          <div 
+            *ngFor="let slide of slides; let i = index" 
+            class="carousel-slide"
+            [class.active]="i === currentSlide"
+            [style.background]="slide.gradient">
+            <div class="container h-100">
+              <div class="row h-100 align-items-center">
+                <div class="col-lg-6 text-white">
+                  <div class="logo mb-4">
+                    <h1 class="display-4 fw-bold">Product</h1>
+                    <p class="fs-5">App</p>
+                  </div>
+                  <h2 class="display-5 fw-bold mb-3">{{ slide.title }}</h2>
+                  <p class="lead">{{ slide.subtitle }}</p>
+                </div>
+                <div class="col-lg-6">
+                  <div class="product-showcase d-flex justify-content-center align-items-center flex-wrap gap-4">
+                    <div class="product-item" *ngFor="let product of showcaseProducts">
+                      <img [src]="product.image" [alt]="product.name" class="img-fluid">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Carousel Controls -->
+        <button class="carousel-control prev" (click)="prevSlide()">
+          <i class="bi bi-chevron-left"></i>
+        </button>
+        <button class="carousel-control next" (click)="nextSlide()">
+          <i class="bi bi-chevron-right"></i>
+        </button>
+        
+        <!-- Indicators -->
+        <div class="carousel-indicators">
+          <button 
+            *ngFor="let slide of slides; let i = index"
+            [class.active]="i === currentSlide"
+            (click)="goToSlide(i)">
+          </button>
+        </div>
+      </div>
+    </section>
+
+<section class="product-list-section py-5">
+  <div class="container">
+    <h2 class="text-center mb-4 fw-bold">Shop by Category</h2>
+    <div class="row g-4 justify-content-center">
+      <div
+        class="col-6 col-md-4 col-lg-3 category-card"
+        *ngFor="let category of categories | slice:0:8"
+        (click)="goToCategory(category)"
+      >
+        <div class="card border-0 shadow-sm h-100 text-center">
+          <div class="category-icon-wrapper">
+            <div class="category-icon">
+              <i class="{{ category.icon }}"></i>
+            </div>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title text-capitalize">{{ category.name }}</h5>
+          </div>
+        </div>
+      </div>
+     </div>
+  
+
+
+        
+        <!-- WhatsApp Float Button -->
+        <a href="https://wa.me/" class="whatsapp-float" target="_blank" rel="noopener">
+          <i class="bi bi-whatsapp"></i>
+        </a>
+      </div>
+    </section>
+
+    
+        
+
+
+
+
+
+    
+ 

@@ -1,0 +1,151 @@
+.product-list-section {
+      background-color: #f8f9fa;
+    }
+    
+    .category-card {
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    
+    .category-card:hover {
+      transform: translateY(-10px);
+    }
+    
+    .category-card .card {
+      transition: all 0.3s ease;
+      background: white;
+    }
+    
+    .category-card:hover .card {
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15) !important;
+    }
+    
+    .category-icon-wrapper {
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      border-radius: 15px;
+      padding: 1rem;
+    }
+    
+    .category-icon {
+      width: 100px;
+      height: 100px;
+      background: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .category-icon i {
+      font-size: 2.5rem;
+      color: #0d7377;
+    }
+    
+    .product-card {
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+    
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15) !important;
+    }
+    
+    .product-image {
+      position: relative;
+      height: 200px;
+      overflow: hidden;
+      background: #f8f9fa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .product-image img {
+      max-height: 100%;
+      object-fit: contain;
+      padding: 1rem;
+    }
+    
+    .price {
+      color: #0d7377;
+      font-size: 1.25rem;
+    }
+    
+    .btn-success {
+      background: #0d7377;
+      border-color: #0d7377;
+    }
+    
+    .btn-success:hover {
+      background: #0a5d61;
+      border-color: #0a5d61;
+    }
+    
+    .btn-success:disabled {
+      background: #6c757d;
+      border-color: #6c757d;
+    }
+    
+    .whatsapp-float {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 60px;
+      height: 60px;
+      background: #25d366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+      z-index: 1000;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+    
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+    }
+    
+    .whatsapp-float i {
+      font-size: 2rem;
+      color: white;
+    }
+    
+    @media (max-width: 768px) {
+      .category-icon-wrapper {
+        height: 120px;
+      }
+      
+      .category-icon {
+        width: 80px;
+        height: 80px;
+      }
+      
+      .category-icon i {
+        font-size: 2rem;
+      }
+      
+      .product-image {
+        height: 150px;
+      }
+      
+      .whatsapp-float {
+        width: 50px;
+        height: 50px;
+        bottom: 20px;
+        right: 20px;
+      }
+      
+      .whatsapp-float i {
+        font-size: 1.5rem;
+      }
+    }
+

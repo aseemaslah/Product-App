@@ -80,16 +80,16 @@ export class Home {
       },
       error: (err) => console.error('Error loading products:', err),
     });
-    this.http.get('https://dummyjson.com/products?limit=20').subscribe({
-      next: (res: any) => {
-        this.products = res.products.map((p: any) => ({
-          name: p.title,
-          image: p.thumbnail,
-          price: p.price,
-        }));
-      },
-      error: (err) => console.error('Error loading products:', err),
-    });
+    // this.http.get('https://dummyjson.com/products?limit=20').subscribe({
+    //   next: (res: any) => {
+    //     this.products = res.products.map((p: any) => ({
+    //       name: p.title,
+    //       image: p.thumbnail,
+    //       price: p.price,
+    //     }));
+    //   },
+    //   error: (err) => console.error('Error loading products:', err),
+    // });
   }
   
 
@@ -137,7 +137,7 @@ export class Home {
       this.currentSlide === 0 ? this.slides.length - 1 : this.currentSlide - 1;
   }
 
-  goToSlide(index: number) {
+  goToSlide(index: any) {
     this.currentSlide = index;
     this.stopAutoPlay();
     this.startAutoPlay();

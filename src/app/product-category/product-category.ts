@@ -2,13 +2,14 @@ import { CommonModule } from '@angular/common';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterModule } from '@angular/router';
 import { CartService } from '../service/cart.service';  // ✅ correct path & name
+import { Router } from 'express';
 
 @Component({
   selector: 'app-product-category',
   standalone: true,  // ✅ add this for standalone component
-  imports: [CommonModule, HttpClientModule, FormsModule],
+  imports: [CommonModule, HttpClientModule, FormsModule , RouterModule],
   templateUrl: './product-category.html',
   styleUrls: ['./product-category.scss'], // ✅ change "styleUrl" → "styleUrls"
 })
@@ -19,10 +20,9 @@ export class ProductCategory {
   searchQuery: string = '';
 
   constructor(
-    private route: ActivatedRoute,
+    private route: ActivatedRoute, 
     private http: HttpClient,
-    private cartService: CartService
-  ) {}
+    private cartService: CartService ) {}
 
   ngOnInit() {
     this.route.params.subscribe((params) => {

@@ -2,12 +2,12 @@ import { Component, OnInit } from '@angular/core';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-cart',
   standalone: true,
-  imports: [CommonModule, HttpClientModule, FormsModule],
+  imports: [CommonModule, HttpClientModule, FormsModule, RouterLink],
   templateUrl: './cart.html',
   styleUrls: ['./cart.scss'],
 })
@@ -143,7 +143,8 @@ export class Cart implements OnInit {
   }
 
       goToPurchase(carts: any) {
-  this.router.navigate(['/purchase']);
+        localStorage.setItem('purchaseCart', JSON.stringify(this.carts));
+  this.router.navigate(['/purchase'], { state: { cart: this.carts[0] } });
   }
 
 

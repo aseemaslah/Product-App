@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { Router } from '@angular/router';
@@ -12,6 +12,7 @@ import { RouterModule } from '@angular/router';
   templateUrl: './home.html',
   styleUrls: ['./home.scss'],
 })
+
 export class Home {
   searchQuery: string = '';
   currentSlide = 0;
@@ -42,7 +43,7 @@ export class Home {
   categories: any[] = [];
   products: any[] = [];
 
-  constructor(private http: HttpClient , private router: Router) {}
+  constructor(private http: HttpClient , private router: Router  , private cdr: ChangeDetectorRef) {}
 
   ngOnInit() {
     this.fetchCategories();
@@ -63,6 +64,7 @@ export class Home {
           name: cat,
           icon: 'bi bi-box-fill',
         }));
+        this.cdr.markForCheck();
       },
       error: (err) => console.error('Error loading categories:', err),
     });
@@ -77,19 +79,10 @@ export class Home {
           image: p.thumbnail,
           price: p.price,
         }));
+        this.cdr.markForCheck();
       },
       error: (err) => console.error('Error loading products:', err),
     });
-    // this.http.get('https://dummyjson.com/products?limit=20').subscribe({
-    //   next: (res: any) => {
-    //     this.products = res.products.map((p: any) => ({
-    //       name: p.title,
-    //       image: p.thumbnail,
-    //       price: p.price,
-    //     }));
-    //   },
-    //   error: (err) => console.error('Error loading products:', err),
-    // });
   }
   
 
@@ -101,6 +94,7 @@ export class Home {
       .subscribe({
         next: (res: any) => {
           this.showcaseProducts = res.products;
+          this.cdr.markForCheck();
         },
         error: (err) => console.error('Search error:', err),
       });
@@ -114,6 +108,7 @@ export class Home {
       .subscribe({
         next: (res: any) => {
           this.showcaseProducts = res.products;
+          this.cdr.markForCheck();
         },
         error: (err) => console.error('Category fetch error:', err),
       });

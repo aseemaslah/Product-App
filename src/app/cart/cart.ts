@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -19,7 +19,7 @@ export class Cart implements OnInit {
   searchQuery: string = '';
   categories: any[]= [];
 
-  constructor(private http: HttpClient , private router: Router) {}
+  constructor(private http: HttpClient , private router: Router ,private cdr: ChangeDetectorRef) {}
 
   ngOnInit() {
     this.fetchCarts();
@@ -48,6 +48,7 @@ export class Cart implements OnInit {
           this.carts = [];
         }
         this.loading = false;
+        this.cdr.markForCheck();
       },
       error: (err) => {
         console.error('Error fetching cart:', err);
@@ -64,6 +65,7 @@ export class Cart implements OnInit {
           name: cat,
           icon: 'bi bi-box-fill',
         }));
+        this.cdr.markForCheck();
       },
       error: (err) => console.error('Error loading categories:', err),
     });
@@ -94,6 +96,7 @@ export class Cart implements OnInit {
     this.http.post('http://localhost:3000/api/cart/add', payload).subscribe({
       next: () => {
         this.fetchCarts();
+
       },
       error: (err) => console.error('Error adding again:', err),
     });
@@ -137,6 +140,7 @@ export class Cart implements OnInit {
       .subscribe({
         next: (res: any) => {
           this.carts = res.products;
+          this.cdr.markForCheck();
         },
         error: (err) => console.error('Search error:', err),
       });

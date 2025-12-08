@@ -148,4 +148,22 @@
         font-size: 1.5rem;
       }
     }
+        
+    .search-container {
+      max-width: 600px;
+    }
+    
+    .input-group {
+      border-radius: 25px;
+      overflow: hidden;
+    }
+    
+    .input-group .form-control {
+      padding: 0.75rem 1.5rem;
+    }
+    
+    .input-group .btn {
+      border: none;
+      padding: 0.75rem 1.5rem;
+    }
 

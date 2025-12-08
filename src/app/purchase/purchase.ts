@@ -56,7 +56,6 @@ export class Purchase {
   get total() {
     return this.subtotal;
   }
-  
 
   // 🛒 Handle purchase
   onPurchase() {
